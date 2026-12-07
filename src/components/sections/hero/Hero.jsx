@@ -38,13 +38,16 @@ export default function Hero() {
       <div className="container-x grid items-center gap-16 lg:grid-cols-[1.1fr_.9fr]">
         {/* ── Copy ── */}
         <div>
-          <motion.div
+          <motion.a
             {...fadeUp(0)}
-            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[.07] py-2 pl-2 pr-4 text-sm text-white"
+            href={COMPANY.bbbUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[.07] py-2 pl-2 pr-4 text-sm text-white transition-colors hover:border-brand/60 hover:bg-white/[.12]"
           >
             <b className="rounded-full bg-brand px-2.5 py-1 text-xs text-navy-deep">{COMPANY.bbbRating}</b>
             BBB rated · Serving South Florida since {COMPANY.founded}
-          </motion.div>
+          </motion.a>
 
           <h1 className="mb-5 font-display text-[44px] font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-[58px] xl:text-[64px]">
             {HEADLINE.map((line, i) => (

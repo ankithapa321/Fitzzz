@@ -1,0 +1,37 @@
+# Apache / cPanel config for the Fitz Appliance site (Vite + React).
+# Copied into dist/ on build; upload it together with everything else in dist/.
+
+# ── Page routing ──────────────────────────────────────────────
+# The site is a single-page app: /services, /reviews, /washer-repair …
+# don't exist as files, so send them to index.html and let React show the page.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Uncomment these two lines once SSL (AutoSSL / Let's Encrypt) is active
+  # to send every visitor to https://
+  # RewriteCond %{HTTPS} !=on
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# ── Compression ───────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+# ── Caching ───────────────────────────────────────────────────
+# Files in /assets have a content hash in their name, so they can be cached for a year.
+# index.html must always be fresh so visitors get the newest build.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2?|svg|png|jpe?g|webp)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

@@ -4,7 +4,7 @@
 
 /* ── Trust strip ─────────────────────────────────────────────── */
 export const TRUST_ITEMS = [
-  { icon: "Award", title: "A+ BBB Rating", text: "No complaints on file" },
+  { icon: "Award", title: "A+ BBB Rating", text: "No complaints on file", link: "bbb" },
   { icon: "ShieldCheck", title: "Licensed Local Pros", text: "Miami-Dade licensed" },
   { icon: "CalendarCheck", title: "Since 2015", text: "10+ years in Homestead" },
   { icon: "Wrench", title: "All Major Brands", text: "Residential appliances" },

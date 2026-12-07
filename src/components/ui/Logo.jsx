@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { COMPANY } from "../../data/company";
 
 /**
@@ -35,8 +35,12 @@ export function LogoMark({ light = false, className = "h-11 w-11" }) {
 }
 
 export default function Logo({ light = false }) {
+  const { pathname } = useLocation();
+  // Already on the home page: the link wouldn't navigate, so scroll back to the top instead.
+  const onClick = () => pathname === "/" && window.scrollTo({ top: 0, behavior: "smooth" });
+
   return (
-    <Link to="/" className="group flex items-center gap-3" aria-label={`${COMPANY.name} home`}>
+    <Link to="/" onClick={onClick} className="group flex items-center gap-3" aria-label={`${COMPANY.name} home`}>
       <LogoMark light={light} className="h-12 w-11 transition-transform duration-500 ease-premium group-hover:-translate-y-0.5" />
       <span className="leading-none">
         <strong className="block whitespace-nowrap text-[21px] font-extrabold uppercase italic tracking-[0.06em]">
