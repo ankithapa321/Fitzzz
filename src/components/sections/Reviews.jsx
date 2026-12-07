@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Quote, Star } from "lucide-react";
 import Reveal from "../ui/Reveal";
 import Button from "../ui/Button";
@@ -68,7 +69,7 @@ export default function Reviews({ showLink = false, limit }) {
               </div>
               <Quote className="absolute bottom-24 right-7 h-12 w-12 text-brand/10" />
               <Stars rating={r.rating} />
-              <blockquote className="flex-1 text-base text-ink">“{r.text}”</blockquote>
+              <ReviewText title={r.title} text={r.text} />
               <figcaption className="flex items-center gap-3.5 border-t border-line pt-5">
                 <span className="grid h-[46px] w-[46px] place-items-center rounded-full bg-navy font-bold text-white">{r.name.charAt(0)}</span>
                 <span>
@@ -89,6 +90,23 @@ export default function Reviews({ showLink = false, limit }) {
         )}
       </div>
     </section>
+  );
+}
+
+/** Review body: optional bold title; long text is clamped with a Read more toggle. */
+function ReviewText({ title, text }) {
+  const [open, setOpen] = useState(false);
+  const long = text.length > 260;
+  return (
+    <div className="flex-1">
+      {title && <p className="mb-2 font-display text-lg font-semibold leading-snug text-navy">{title}</p>}
+      <blockquote className={`text-base text-ink ${long && !open ? "line-clamp-6" : ""}`}>“{text}”</blockquote>
+      {long && (
+        <button onClick={() => setOpen((v) => !v)} className="mt-2 text-sm font-bold text-brand-btn hover:underline">
+          {open ? "Show less" : "Read more"}
+        </button>
+      )}
+    </div>
   );
 }
 

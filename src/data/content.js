@@ -59,8 +59,18 @@ export const REVIEW_SOURCES = {
 
 /* Real customer reviews, copied from the source sites.
    source: "google" | "homeadvisor" — controls the logo on the card.
-   TODO: add the 3 Google reviews here (name, date, text) — copy them from the Google Business profile. */
+   Names are shortened to first name + last initial. Long reviews get a "Read more" toggle.
+   The first 3 show on the home page. */
 export const REVIEWS = [
+  {
+    source: "google",
+    name: "Richard M.",
+    rating: 5,
+    date: "2025",
+    service: "Samsung oven repair",
+    title: "Incredible service and people you can actually trust",
+    text: "I honestly can’t say enough good things about Fitz’s Appliance. They came to fix my Samsung oven yesterday, and I was blown away by how fast, professional, and knowledgeable they were. They showed up on time, got straight to work, and had everything running perfectly before I even realized it. They’re friendly, polite, and clearly know exactly what they’re doing. You just feel instantly at ease with them. They even left the area spotless afterward, which says a lot about how much pride they take in their work. And the price? Super fair — especially for this level of service. I’ve used them more than once now, and every single time they’ve been consistent and reliable. They’re the kind of people who make you realize you don’t need appliance insurance… you just need their phone number. If you’re anywhere in Miami-Dade, Broward, or Palm Beach County, do yourself a favor and call Fitz’s Appliance. They’re that good, honest, hardworking, and genuinely great people who deserve all the success in the world.",
+  },
   {
     source: "homeadvisor",
     name: "Richard M.",
@@ -70,12 +80,29 @@ export const REVIEWS = [
     text: "I had a major problem with my Sub-Zero fridge and I contacted Fitz's Appliance. They are so so good and professional. They spend all the time needed, no rush until the work was perfectly completed. They had to replace many parts and they came from the original Sub-Zero manufacture. Price was the lowest and the most honest of all the other 3 companies that I called […] I highly recommend Fitz's Appliance to everyone in case you need a beyond good appliance repair company.",
   },
   {
+    source: "google",
+    name: "Arun B.",
+    rating: 5,
+    date: "2025",
+    service: "Dishwasher repair",
+    title: "Great price",
+    text: "Use them and thank me later - Topnotch Service !!",
+  },
+  {
     source: "homeadvisor",
     name: "Donald T.",
     rating: 5,
     date: "Oct 2026",
     service: "Oven or stovetop repair",
     text: "Yes really good job",
+  },
+  {
+    source: "google",
+    name: "Jean M.",
+    rating: 5,
+    date: "2025",
+    service: "Appliance repair",
+    text: "Fritz was [on] time and did a great job.",
   },
   {
     source: "homeadvisor",
