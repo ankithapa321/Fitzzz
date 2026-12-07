@@ -43,10 +43,12 @@ export default function Hero() {
             href={COMPANY.bbbUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[.07] py-2 pl-2 pr-4 text-sm text-white transition-colors hover:border-brand/60 hover:bg-white/[.12]"
+            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[.07] py-1.5 pl-1.5 pr-4 text-sm text-white transition-colors hover:border-brand/60 hover:bg-white/[.12]"
           >
-            <b className="rounded-full bg-brand px-2.5 py-1 text-xs text-navy-deep">{COMPANY.bbbRating}</b>
-            BBB rated · Serving South Florida since {COMPANY.founded}
+            <span className="rounded-lg bg-white p-1">
+              <img src={COMPANY.bbbLogo} alt="BBB A+ rated" className="h-8 w-auto" />
+            </span>
+            {COMPANY.bbbRating} BBB rated · Serving South Florida since {COMPANY.founded}
           </motion.a>
 
           <h1 className="mb-5 font-display text-[44px] font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl lg:text-[58px] xl:text-[64px]">

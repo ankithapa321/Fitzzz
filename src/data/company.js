@@ -16,6 +16,7 @@ export const COMPANY = {
   region: "Homestead & South Miami-Dade",
   founded: 2015,
   bbbRating: "A+",
+  bbbLogo: "/images/bbb-seal.webp", // light copy of public/images/bbb-logo.png
   bbbUrl: "https://www.bbb.org/us/fl/homestead/profile/appliance-repair/mr-appliance-of-homestead-0633-90431092",
   license: "Miami-Dade County licensed",
   homeAdvisorUrl: "https://www.homeadvisor.com/rated.FitzAppliance.163161254.html",

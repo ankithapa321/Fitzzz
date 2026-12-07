@@ -61,7 +61,7 @@ export default function Reviews({ showLink = false, limit }) {
               rel="noopener noreferrer"
               className="flex items-center gap-4 rounded-[18px] border border-line bg-white px-5 py-4 shadow-[0_2px_8px_rgb(9_44_76/0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-soft"
             >
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#005A78] text-[11px] font-black tracking-tight text-white">BBB</span>
+              <img src={COMPANY.bbbLogo} alt="BBB A+ rated" className="h-12 w-auto" />
               <span>
                 <strong className="block font-display text-2xl leading-none text-navy">{COMPANY.bbbRating}</strong>
                 <small className="mt-1 block text-[13px] text-muted">BBB rating →</small>

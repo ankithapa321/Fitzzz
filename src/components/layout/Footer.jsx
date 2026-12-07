@@ -22,9 +22,12 @@ export default function Footer() {
                 href={COMPANY.bbbUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-white/10 px-3.5 py-2.5 text-[13px] text-[#cfdce8] transition-colors hover:border-brand hover:text-white"
+                className="flex items-center gap-2.5 rounded-lg border border-white/10 py-1.5 pl-1.5 pr-3.5 text-[13px] text-[#cfdce8] transition-colors hover:border-brand hover:text-white"
               >
-                <b className="text-brand">{COMPANY.bbbRating}</b> BBB Rating ↗
+                <span className="rounded-md bg-white p-1">
+                  <img src={COMPANY.bbbLogo} alt="BBB A+ rated" className="h-10 w-auto" />
+                </span>
+                <span><b className="text-brand">{COMPANY.bbbRating}</b> BBB Rating ↗</span>
               </a>
               <span className="rounded-lg border border-white/10 px-3.5 py-2.5 text-[13px] text-[#cfdce8]">Licensed · Miami-Dade</span>
             </div>
@@ -69,7 +72,7 @@ export default function Footer() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 py-6 text-[13.5px]">
           <span>© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</span>
           <span>
-            Made by{" "}
+            Designed by{" "}
             <a href="https://artxdevllc.com" target="_blank" rel="noopener noreferrer" className="font-semibold text-white transition-colors hover:text-brand">
               ArtxDev
             </a>
