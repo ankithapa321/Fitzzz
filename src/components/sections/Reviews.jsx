@@ -1,14 +1,17 @@
 import { Quote, Star } from "lucide-react";
 import Reveal from "../ui/Reveal";
 import Button from "../ui/Button";
-import { COMPANY } from "../../data/company";
-import { REVIEWS } from "../../data/content";
+import { SourceBadge, sourceLogo } from "../ui/SourceLogo";
+import { REVIEWS, REVIEW_SOURCES } from "../../data/content";
 
 /**
- * Review cards. Edit the reviews in data/content.js.
- * Cards with `sample: true` show a small "Sample" tag until replaced.
+ * Real customer reviews with a Google / HomeAdvisor badge on each card,
+ * plus rating summaries that link to each site.
+ * Edit reviews and ratings in data/content.js. `limit` caps the cards (home page).
  */
-export default function Reviews({ showLink = false }) {
+export default function Reviews({ showLink = false, limit }) {
+  const list = limit ? REVIEWS.slice(0, limit) : REVIEWS;
+
   return (
     <section className="bg-mist py-20 md:py-28">
       <div className="container-x">
@@ -18,46 +21,59 @@ export default function Reviews({ showLink = false }) {
             <h2 className="section-title mb-5">
               Homeowners <span className="accent">love</span> working with us
             </h2>
-            <p className="text-lg text-muted">Real words from neighbors across Homestead and South Miami-Dade.</p>
+            <p className="text-lg text-muted">Real reviews from our customers on Google and HomeAdvisor.</p>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <a
-              href={COMPANY.homeAdvisorUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-4 rounded-[18px] border border-line bg-white px-6 py-4 shadow-[0_2px_8px_rgb(9_44_76/0.06)] transition hover:-translate-y-1 hover:shadow-soft"
-            >
-              <Stars />
-              <span>
-                <strong className="block text-navy">See all reviews</strong>
-                <small className="text-[13px] text-muted">on HomeAdvisor →</small>
-              </span>
-            </a>
+          {/* Rating summaries */}
+          <Reveal delay={0.1} className="flex flex-wrap gap-4">
+            {Object.entries(REVIEW_SOURCES).map(([key, s]) => {
+              const Logo = sourceLogo(key);
+              return (
+                <a
+                  key={key}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 rounded-[18px] border border-line bg-white px-5 py-4 shadow-[0_2px_8px_rgb(9_44_76/0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-soft"
+                >
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-mist">
+                    <Logo className="h-6 w-6" />
+                  </span>
+                  <span>
+                    <span className="flex items-center gap-2">
+                      <strong className="font-display text-2xl leading-none text-navy">{s.rating.toFixed(1)}</strong>
+                      <Stars rating={s.rating} />
+                    </span>
+                    <small className="mt-1 block text-[13px] text-muted">
+                      {s.count} {s.name} reviews →
+                    </small>
+                  </span>
+                </a>
+              );
+            })}
           </Reveal>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          {REVIEWS.map((r, i) => (
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {list.map((r, i) => (
             <Reveal
               as="figure"
-              key={i}
-              delay={i * 0.1}
-              className="relative flex flex-col gap-5 rounded-[18px] border border-line bg-white px-8 pb-8 pt-9 transition-shadow duration-500 hover:shadow-soft"
+              key={`${r.source}-${r.name}`}
+              delay={(i % 3) * 0.1}
+              className="relative flex flex-col gap-5 rounded-[18px] border border-line bg-white p-8 transition-shadow duration-500 hover:shadow-soft"
             >
-              {r.sample && (
-                <span className="absolute left-8 top-3.5 rounded-md bg-mist px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-muted">Sample</span>
-              )}
-              <Quote className="absolute right-7 top-6 h-12 w-12 text-brand/20" />
-              <Stars />
-              <blockquote className="flex-1 text-base text-ink">{r.text}</blockquote>
+              <div className="flex items-center justify-between gap-3">
+                <SourceBadge source={r.source} />
+                <span className="text-[12.5px] text-muted">{r.date}</span>
+              </div>
+              <Quote className="absolute bottom-24 right-7 h-12 w-12 text-brand/10" />
+              <Stars rating={r.rating} />
+              <blockquote className="flex-1 text-base text-ink">“{r.text}”</blockquote>
               <figcaption className="flex items-center gap-3.5 border-t border-line pt-5">
                 <span className="grid h-[46px] w-[46px] place-items-center rounded-full bg-navy font-bold text-white">{r.name.charAt(0)}</span>
                 <span>
                   <strong className="block text-[15px] text-navy">{r.name}</strong>
-                  <small className="text-[13px] text-muted">
-                    {r.town} · {r.appliance}
-                  </small>
+                  <small className="text-[13px] text-muted">{r.service}</small>
                 </span>
               </figcaption>
             </Reveal>
@@ -76,11 +92,12 @@ export default function Reviews({ showLink = false }) {
   );
 }
 
-function Stars() {
+function Stars({ rating = 5 }) {
+  const full = Math.round(rating);
   return (
-    <div className="flex gap-0.5 text-brand" aria-label="5 out of 5 stars">
+    <div className="flex gap-0.5" aria-label={`${rating} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} className="h-4 w-4 fill-current" />
+        <Star key={i} className={`h-4 w-4 ${i < full ? "fill-[#FBBC04] text-[#FBBC04]" : "fill-line text-line"}`} />
       ))}
     </div>
   );

@@ -22,7 +22,7 @@ export default function Home() {
       <Process />
       <WhyUs showLink />
       <Brands />
-      <Reviews showLink />
+      <Reviews showLink limit={3} />
       <ServiceArea />
       <FAQ />
       <Booking />

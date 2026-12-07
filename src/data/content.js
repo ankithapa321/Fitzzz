@@ -40,10 +40,51 @@ export const TOWNS = ["Homestead", "Florida City", "Cutler Bay", "Palmetto Bay",
 /* ── Reviews ─────────────────────────────────────────────────────
    SAMPLE placeholders. Replace with real, verbatim reviews (with
    permission) from HomeAdvisor / Google, then set sample: false. */
+/* Where reviews come from. Ratings/counts as shown on each site (Dec 2026);
+   update them when new reviews come in. HomeAdvisor's 4.2 = average of its 5 reviews. */
+export const REVIEW_SOURCES = {
+  google: {
+    name: "Google",
+    rating: 5.0,
+    count: 3,
+    url: "https://www.google.com/maps/search/?api=1&query=Fitz%27s+Appliance+LLC+Homestead+FL",
+  },
+  homeadvisor: {
+    name: "HomeAdvisor",
+    rating: 4.2,
+    count: 5,
+    url: "https://www.homeadvisor.com/rated.FitzAppliance.163161254.html",
+  },
+};
+
+/* Real customer reviews, copied from the source sites.
+   source: "google" | "homeadvisor" — controls the logo on the card.
+   TODO: add the 3 Google reviews here (name, date, text) — copy them from the Google Business profile. */
 export const REVIEWS = [
-  { name: "Customer name", town: "Homestead, FL", appliance: "Refrigerator", text: "Replace with a real customer review about a refrigerator repair. Speed, professionalism and price are what readers care about most.", sample: true },
-  { name: "Customer name", town: "Cutler Bay, FL", appliance: "Washer", text: "Replace with a real customer review about a washer or dryer repair. Two to three sentences reads best in this card.", sample: true },
-  { name: "Customer name", town: "Florida City, FL", appliance: "Oven", text: "Replace with a real customer review about an oven, dishwasher or other repair, ideally one that mentions the technician by name.", sample: true },
+  {
+    source: "homeadvisor",
+    name: "Richard M.",
+    rating: 5,
+    date: "Apr 2024",
+    service: "Sub-Zero refrigerator repair",
+    text: "I had a major problem with my Sub-Zero fridge and I contacted Fitz's Appliance. They are so so good and professional. They spend all the time needed, no rush until the work was perfectly completed. They had to replace many parts and they came from the original Sub-Zero manufacture. Price was the lowest and the most honest of all the other 3 companies that I called […] I highly recommend Fitz's Appliance to everyone in case you need a beyond good appliance repair company.",
+  },
+  {
+    source: "homeadvisor",
+    name: "Donald T.",
+    rating: 5,
+    date: "Oct 2026",
+    service: "Oven or stovetop repair",
+    text: "Yes really good job",
+  },
+  {
+    source: "homeadvisor",
+    name: "Christelle H.",
+    rating: 5,
+    date: "Apr 2024",
+    service: "Appliance repair",
+    text: "Reliable, fast and efficient. Highly recommended",
+  },
 ];
 
 /* ── FAQ ─────────────────────────────────────────────────────── */
