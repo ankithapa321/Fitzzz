@@ -3,8 +3,6 @@ import Icon from "../ui/Icon";
 import { TRUST_ITEMS } from "../../data/content";
 import { COMPANY } from "../../data/company";
 
-const LINKS = { bbb: COMPANY.bbbUrl };
-
 /** White card that overlaps the bottom of the hero above it. */
 export default function TrustStrip() {
   return (
@@ -23,13 +21,7 @@ export default function TrustStrip() {
                 </span>
               )}
               <span>
-                {item.link ? (
-                  <a href={LINKS[item.link]} target="_blank" rel="noopener noreferrer" className="block text-[17px] font-bold text-navy after:absolute after:inset-0 hover:text-brand-btn">
-                    {item.title} ↗
-                  </a>
-                ) : (
-                  <strong className="block text-[17px] text-navy">{item.title}</strong>
-                )}
+                <strong className="block text-[17px] text-navy">{item.title}</strong>
                 <small className="text-[13.5px] text-muted">{item.text}</small>
               </span>
             </Reveal>

@@ -18,17 +18,12 @@ export default function Footer() {
               Honest, skilled appliance repair for {COMPANY.region} since {COMPANY.founded}.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a
-                href={COMPANY.bbbUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 rounded-lg border border-white/10 py-1.5 pl-1.5 pr-3.5 text-[13px] text-[#cfdce8] transition-colors hover:border-brand hover:text-white"
-              >
+              <span className="flex items-center gap-2.5 rounded-lg border border-white/10 py-1.5 pl-1.5 pr-3.5 text-[13px] text-[#cfdce8]">
                 <span className="rounded-md bg-white p-1">
                   <img src={COMPANY.bbbLogo} alt="BBB A+ rated" className="h-10 w-auto" />
                 </span>
-                <span><b className="text-brand">{COMPANY.bbbRating}</b> BBB Rating ↗</span>
-              </a>
+                <span><b className="text-brand">{COMPANY.bbbRating}</b> BBB Rating</span>
+              </span>
               <span className="rounded-lg border border-white/10 px-3.5 py-2.5 text-[13px] text-[#cfdce8]">Licensed · Miami-Dade</span>
             </div>
           </div>

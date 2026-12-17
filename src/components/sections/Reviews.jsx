@@ -55,18 +55,13 @@ export default function Reviews({ showLink = false, limit }) {
             })}
 
             {/* BBB accreditation */}
-            <a
-              href={COMPANY.bbbUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-4 rounded-[18px] border border-line bg-white px-5 py-4 shadow-[0_2px_8px_rgb(9_44_76/0.06)] transition duration-300 hover:-translate-y-1 hover:shadow-soft"
-            >
+            <div className="flex items-center gap-4 rounded-[18px] border border-line bg-white px-5 py-4 shadow-[0_2px_8px_rgb(9_44_76/0.06)]">
               <img src={COMPANY.bbbLogo} alt="BBB A+ rated" className="h-12 w-auto" />
               <span>
                 <strong className="block font-display text-2xl leading-none text-navy">{COMPANY.bbbRating}</strong>
-                <small className="mt-1 block text-[13px] text-muted">BBB rating →</small>
+                <small className="mt-1 block text-[13px] text-muted">BBB rating</small>
               </span>
-            </a>
+            </div>
           </Reveal>
         </div>
 

@@ -114,11 +114,11 @@ export default function Header() {
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              className="relative h-[46px] w-[46px] rounded-xl bg-mist xl:hidden"
+              className={`relative h-[46px] w-[46px] rounded-xl transition-colors duration-300 xl:hidden ${menuOpen ? "bg-navy" : "bg-mist"}`}
             >
-              <span className={`absolute left-[13px] right-[13px] top-4 h-0.5 rounded bg-navy transition-transform duration-300 ${menuOpen ? "translate-y-1.5 rotate-45" : ""}`} />
-              <span className={`absolute left-[13px] right-[13px] top-[22px] h-0.5 rounded bg-navy transition-opacity ${menuOpen ? "opacity-0" : ""}`} />
-              <span className={`absolute left-[13px] right-[13px] top-7 h-0.5 rounded bg-navy transition-transform duration-300 ${menuOpen ? "-translate-y-1.5 -rotate-45" : ""}`} />
+              <span className={`absolute left-[13px] right-[13px] top-4 h-0.5 rounded transition-[transform,opacity,background-color] ${menuOpen ? "bg-white" : "bg-navy"} duration-300 ${menuOpen ? "translate-y-1.5 rotate-45" : ""}`} />
+              <span className={`absolute left-[13px] right-[13px] top-[22px] h-0.5 rounded transition-[transform,opacity,background-color] ${menuOpen ? "bg-white" : "bg-navy"} ${menuOpen ? "opacity-0" : ""}`} />
+              <span className={`absolute left-[13px] right-[13px] top-7 h-0.5 rounded transition-[transform,opacity,background-color] ${menuOpen ? "bg-white" : "bg-navy"} duration-300 ${menuOpen ? "-translate-y-1.5 -rotate-45" : ""}`} />
             </button>
           </div>
         </div>
